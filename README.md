@@ -155,6 +155,14 @@ Example Response
 
 The project is deployment-ready using Render.
 
+## Live Demo
+
+Base URL:
+https://shl-ai-recommender-ijhv.onrender.com
+
+Swagger UI:
+https://shl-ai-recommender-ijhv.onrender.com/docs
+
 Start Command
 
 ```bash
