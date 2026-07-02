@@ -298,7 +298,13 @@ def validate_recommendations(recs: list, catalog_urls: set) -> list[Recommendati
 @app.get("/health")
 def health():
     return {"status": "ok"}
-
+@app.get("/")
+def root():
+    return {
+        "message": "SHL Assessment Recommender API is running 🚀",
+        "docs": "/docs",
+        "health": "/health"
+    }
 
 @app.post("/chat", response_model=ChatResponse)
 def chat(req: ChatRequest):
