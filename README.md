@@ -1,50 +1,55 @@
 # SHL AI Assessment Recommender
 
-An AI-powered recommendation system that suggests the most relevant SHL assessments based on a natural language hiring query.
+An AI-powered conversational recommendation system that suggests the most relevant SHL assessments based on natural language hiring requirements.
 
-## Features
-
-- AI-powered assessment recommendations
-- Natural language hiring query support
-- TF-IDF based catalog retrieval
-- Groq LLM integration
-- FastAPI REST API
-- Recommendation validation against SHL catalog
-- Interactive Swagger API documentation
+The application combines TF-IDF semantic retrieval with Groq LLM to provide grounded recommendations from the official SHL product catalog.
 
 ---
 
-## Tech Stack
+# Features
 
-- Python 3.13
+- Conversational SHL Assessment Recommendation
+- Natural Language Hiring Query Support
+- TF-IDF Semantic Retrieval
+- Groq LLM Integration
+- Multi-turn Conversation Support
+- Recommendation Validation Against SHL Catalog
+- FastAPI REST API
+- Interactive Swagger Documentation
+- Render Deployment
+
+---
+
+# Tech Stack
+
+- Python 3.11
 - FastAPI
 - Uvicorn
 - Groq API
 - Scikit-learn
-- BeautifulSoup4
 - Requests
 - Pydantic
 
 ---
 
-## Project Structure
+# Project Structure
 
-```
+```text
 SHL-AI-Recommender/
 │
 ├── main.py
 ├── requirements.txt
 ├── render.yaml
-├── .env
 ├── README.md
 ├── approach_document.md
 ├── sample_conversations/
-└── sample_conversations.zip
+├── sample_conversations.zip
+└── test_local.py
 ```
 
 ---
 
-## Installation
+# Installation
 
 Clone the repository
 
@@ -52,27 +57,27 @@ Clone the repository
 git clone https://github.com/Arnav00747/SHL-AI-Recommender.git
 ```
 
-Move into project
+Move into the project
 
 ```bash
 cd SHL-AI-Recommender
 ```
 
-Create virtual environment
+Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate virtual environment
+Activate the environment
 
-Windows
+### Windows
 
 ```bash
 .venv\Scripts\activate
 ```
 
-Linux/Mac
+### Linux / macOS
 
 ```bash
 source .venv/bin/activate
@@ -86,41 +91,62 @@ pip install -r requirements.txt
 
 ---
 
-## Environment Variables
+# Environment Variables
 
-Create a `.env` file.
+Create a `.env` file in the project root.
 
 ```env
 GROQ_API_KEY=your_groq_api_key
 ```
 
+Generate your API key from:
+
+https://console.groq.com/keys
+
 ---
 
-## Run Locally
+# Run Locally
+
+Start the server
 
 ```bash
 uvicorn main:app --reload
 ```
 
-Server
+Application
 
 ```
 http://127.0.0.1:8000
 ```
 
-Swagger Documentation
+Swagger UI
 
 ```
 http://127.0.0.1:8000/docs
 ```
 
+Health Check
+
+```
+http://127.0.0.1:8000/health
+```
+
 ---
 
-## API Endpoint
+# API Endpoints
 
-### POST /chat
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | `/` | Root endpoint |
+| GET | `/health` | Health check |
+| POST | `/chat` | SHL assessment recommendation |
+| GET | `/docs` | Swagger UI |
 
-Example Request
+---
+
+# Example Request
+
+### POST `/chat`
 
 ```json
 {
@@ -133,15 +159,22 @@ Example Request
 }
 ```
 
-Example Response
+---
+
+# Example Response
 
 ```json
 {
-  "reply": "Recommended assessments...",
+  "reply": "For a Java developer with Python experience, I recommend the following assessments.",
   "recommendations": [
     {
       "name": "Java 8 (New)",
       "url": "https://www.shl.com/products/product-catalog/view/java-8-new/",
+      "test_type": "K"
+    },
+    {
+      "name": "Python (New)",
+      "url": "https://www.shl.com/products/product-catalog/view/python-new/",
       "test_type": "K"
     }
   ],
@@ -151,19 +184,27 @@ Example Response
 
 ---
 
-## Deployment
+# Live Demo
 
-The project is deployment-ready using Render.
+### Base URL
 
-## Live Demo
-
-Base URL:
 https://shl-ai-recommender-ijhv.onrender.com
 
-Swagger UI:
+### Swagger UI
+
 https://shl-ai-recommender-ijhv.onrender.com/docs
 
-Start Command
+### Health Check
+
+https://shl-ai-recommender-ijhv.onrender.com/health
+
+---
+
+# Deployment
+
+The application is deployed on **Render**.
+
+Start command
 
 ```bash
 uvicorn main:app --host 0.0.0.0 --port $PORT
@@ -171,20 +212,33 @@ uvicorn main:app --host 0.0.0.0 --port $PORT
 
 ---
 
-## Assignment Highlights
+# Assignment Highlights
 
-- AI-driven assessment recommendation
-- SHL catalog retrieval
-- LLM-based recommendation generation
-- Recommendation validation
-- FastAPI backend
-- REST API
-- Deployable on Render
+- Conversational AI for SHL Assessment Recommendation
+- TF-IDF Based Semantic Retrieval
+- Groq LLM Integration
+- Recommendation Validation Against Official SHL Catalog
+- FastAPI REST API
+- Multi-turn Conversation Support
+- Public Deployment on Render
+- Interactive API Documentation
 
 ---
 
-## Author
+# Author
 
 **Arnav Kumar**
 
-GitHub: https://github.com/Arnav00747
+GitHub
+
+https://github.com/Arnav00747
+
+Repository
+
+https://github.com/Arnav00747/SHL-AI-Recommender
+
+---
+
+# License
+
+This project was developed as part of the **SHL AI Intern Take-home Assignment**.
