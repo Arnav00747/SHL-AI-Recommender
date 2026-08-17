@@ -11,7 +11,7 @@ import logging
 from typing import Optional
 from dotenv import load_dotenv
 from contextlib import asynccontextmanager
-
+from typing import Optional, Literal
 import numpy as np
 import requests
 from fastapi import FastAPI, HTTPException
@@ -27,7 +27,7 @@ load_dotenv()
 # ─── Config ────────────────────────────────────────────────────────────────────
 CATALOG_URL = "https://tcp-us-prod-rnd.shl.com/voiceRater/shl-ai-hiring/shl_product_catalog.json"
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
-GROQ_MODEL   = "llama-3.3-70b-versatile"
+GROQ_MODEL = "openai/gpt-oss-120b"
 
 # Map full category names → letter codes
 KEY_TO_CODE = {
@@ -136,7 +136,7 @@ app.add_middleware(
 
 # ─── Schemas ─────────────────────────────────────────────────────────────────────
 class Message(BaseModel):
-    role: str          # "user" | "assistant"
+    role: Literal["user", "assistant", "system"]
     content: str
 
 
